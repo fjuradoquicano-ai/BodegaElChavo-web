@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodega El Chavo — Panel</title><link rel="stylesheet" href="styles.css"></head>
+<body class="bg-texture">
+<header class="topbar">
+  <div class="left"><span class="logo-img small"><img src="logo.svg" alt=""/></span><h1>Panel de Bodega</h1></div>
+  <nav class="tabs">
+    <a class="tab active" data-tab="productos">Productos</a>
+    <a class="tab" data-tab="proveedores">Proveedores</a>
+    <a class="tab" data-tab="ventas">Ventas</a>
+  </nav>
+  <div class="right"><button id="logoutBtn" class="danger">Cerrar sesión</button></div>
+</header>
+
+<main class="content">
+  <!-- Productos -->
+  <section id="pane-productos" class="pane active">
+    <div class="toolbar">
+      <button id="addBtn">Registrar Producto</button>
+      <input id="searchInput" type="search" placeholder="Buscar por nombre o marca...">
+    </div>
+    <div class="table-wrapper">
+      <table id="productsTable">
+        <thead><tr><th>Nombre</th><th>Marca</th><th>Precio (S/)</th><th>Stock</th><th>Caducidad</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Proveedores -->
+  <section id="pane-proveedores" class="pane">
+    <div class="toolbar">
+      <button id="addProvBtn">Registrar Proveedor</button>
+      <input id="searchProv" type="search" placeholder="Buscar por nombre o RUC...">
+    </div>
+    <div class="table-wrapper">
+      <table id="provTable">
+        <thead><tr><th>Nombre</th><th>RUC</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Ventas -->
+  <section id="pane-ventas" class="pane">
+    <div class="toolbar">
+      <button id="addVentaBtn">Registrar Venta</button>
+      <div class="totalbox">Ganancia del día: <b id="totalDia">S/ 0.00</b></div>
+    </div>
+    <div class="table-wrapper">
+      <table id="ventasTable">
+        <thead><tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Precio (S/)</th><th>Subtotal (S/)</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Dialog producto -->
+<dialog id="productDialog">
+  <form method="dialog" id="productForm" class="form-grid">
+    <h3 id="dialogTitle">Nuevo producto</h3>
+    <label>Nombre</label><input id="fNombre" required>
+    <label>Marca</label><input id="fMarca" required>
+    <label>Precio (S/)</label><input id="fPrecio" type="number" step="0.01" min="0" required>
+    <label>Stock</label><input id="fStock" type="number" step="1" min="0" required>
+    <label>Fecha de caducidad</label><input id="fFecha" type="date" required>
+    <menu><button value="cancel">Cancelar</button><button id="saveBtn" value="default">Guardar</button></menu>
+  </form>
+</dialog>
+
+<!-- Dialog proveedor -->
+<dialog id="provDialog">
+  <form method="dialog" id="provForm" class="form-grid">
+    <h3>Nuevo proveedor</h3>
+    <label>Nombre</label><input id="pNombre" required>
+    <label>RUC</label><input id="pRuc" required>
+    <label>Teléfono</label><input id="pTelefono" required>
+    <label>Dirección</label><input id="pDireccion" required>
+    <menu><button value="cancel">Cancelar</button><button id="pSaveBtn" value="default">Guardar</button></menu>
+  </form>
+</dialog>
+
+<!-- Dialog venta -->
+<dialog id="ventaDialog">
+  <form method="dialog" id="ventaForm" class="form-grid">
+    <h3>Nueva venta</h3>
+    <label>Fecha</label><input id="vFecha" type="date" required>
+    <label>Producto</label><input id="vProducto" required>
+    <label>Cantidad</label><input id="vCantidad" type="number" min="1" step="1" required>
+    <label>Precio (S/)</label><input id="vPrecio" type="number" step="0.01" min="0" required>
+    <menu><button value="cancel">Cancelar</button><button id="vSaveBtn" value="default">Guardar</button></menu>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body></html>

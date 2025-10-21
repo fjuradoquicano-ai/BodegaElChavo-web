@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bodega El Chavo — Acceso</title><link rel="stylesheet" href="styles.css"></head>
+<body class="bg-texture">
+<div class="container">
+  <div class="header">
+    <div class="logo-img"><img src="logo.svg" alt="Bodega El Chavo"></div>
+    <div class="brand">
+      <h1>Bodega El Chavo</h1>
+      <p>Control de Inventario y Ventas</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Iniciar sesión</h2>
+    <form id="loginForm">
+      <label>Usuario</label><input id="username" type="text" placeholder="admin" required>
+      <label>Contraseña</label><input id="password" type="password" placeholder="1234" required>
+      <button type="submit">Entrar al panel</button>
+      <p class="hint">Demo → usuario: <b>admin</b> · clave: <b>1234</b></p>
+    </form>
+  </div>
+</div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  if(u==='admin' && p==='1234'){ localStorage.setItem('bodega-session','ok'); location.href='dashboard.html'; }
+  else{ alert('Usuario o contraseña incorrectos'); }
+});
+</script>
+</body></html>
